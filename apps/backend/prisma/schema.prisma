@@ -40,6 +40,8 @@ enum InterviewStatus {
   Pre
   InProgress
   Done
+  Failed
+  Scoring
 }
 
 enum Type {

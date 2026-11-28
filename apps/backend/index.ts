@@ -25,12 +25,13 @@ app.post("/api/v1/pre-interview", async (req, res) => {
         res.status(401).json({ message: "invalid link" });
         return;
     }
-
+    
     const gitlink =  new URL(data.gitlink) ;
     const username: string = gitlink.pathname.split("/").filter(Boolean)[0] ?? "";
 
     try{
         const userdetails = await gitdetails(username);
+        console.log("github ok", userdetails);
         const newinterview = await prisma.interview.create({
             data:{
                 githubData : userdetails
@@ -42,6 +43,7 @@ app.post("/api/v1/pre-interview", async (req, res) => {
 
     }
     catch(error){
+        console.error("pre-interview error:", error);
         res.status(401).json({message : "Something went wrong "  });
         return ;
     }
@@ -177,10 +179,9 @@ app.patch("/api/v1/interview/:id/end" ,async (req , res)=>{
         required: ["score", "feedback"] as string[]
     };
 
+    const id = Number(req.params.id);
     try{
-        const id = Number(req.params.id);
-
-
+        
         const interaction = await prisma.interview.findUnique({
             where : {
                 id : id 
@@ -237,10 +238,18 @@ app.patch("/api/v1/interview/:id/end" ,async (req , res)=>{
     }
     catch (error: any) {
         console.error("problem with ending the interview", error);
+        await prisma.interview.update({
+            where : { id},
+            data : {status : "Failed"}
+        }).catch(()=>{})
+
+        
         if (error.status === 429) {
             res.status(429).json({ message: "Scoring is temporarily rate-limited. Please try again in a moment." });
             return;
         }
+        
+
         res.status(500).json({ message: "Could not end interview" });
     }
 
@@ -258,6 +267,7 @@ app.get("/api/v1/result/:id" , async(req ,res)=>{
             select : {
                 score : true,
                 feedback : true ,
+                status : true,
                 messages : {
                     orderBy: { createdAt: "asc" },
 
