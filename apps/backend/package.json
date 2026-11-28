@@ -24,6 +24,7 @@
     "zod": "^4.4.3"
   },
   "scripts": {
-    "dev": "bun --hot index.ts"
+    "dev": "bun --hot index.ts",
+    "postinstall": "prisma generate"
   }
 }
