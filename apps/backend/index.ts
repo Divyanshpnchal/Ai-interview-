@@ -1,8 +1,8 @@
 import express from "express";
 import cors from "cors";
-import schemadesign from "./type";
-import {gitdetails} from "./scrapper/github"
-import prisma from "./db";
+import schemadesign from "./type.js";
+import {gitdetails} from "./scrapper/github.js"
+import prisma from "./db.js";
 import axios from "axios";
 import { GoogleGenAI } from "@google/genai";
 import * as z from "zod";
