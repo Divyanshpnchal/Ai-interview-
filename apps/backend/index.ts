@@ -294,4 +294,4 @@ app.get("/api/v1/result/:id" , async(req ,res)=>{
 
 
 
-app.listen(3001, () => console.log("Backend running on port 3001"));
+app.listen(process.env.PORT || 3001, () => console.log("Backend running on port 3001"));
