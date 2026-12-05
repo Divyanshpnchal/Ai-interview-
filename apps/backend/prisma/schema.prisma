@@ -18,6 +18,7 @@ datasource db {
 model Interview {
   id         Int              @id @default(autoincrement())
   githubData Json
+  resume     String?
   status     InterviewStatus  @default(Pre)
   score      Int?
   feedback   String?

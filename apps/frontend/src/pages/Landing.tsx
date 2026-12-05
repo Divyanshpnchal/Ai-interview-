@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Orb } from "@/components/ui/orb";
 import type { AgentState } from "@/components/ui/orb";
-import { ArrowRight, GitBranch, MessageSquare, Sparkles } from "lucide-react";
+import { ArrowRight, FileText, GitBranch, MessageSquare, Sparkles } from "lucide-react";
 import { useMemo, useState } from "react";
 import { useNavigate } from "react-router";
 
@@ -10,6 +10,11 @@ const features = [
         icon: GitBranch,
         title: "Built from your GitHub",
         body: "Share your profile and the interviewer reads your real projects before the first question.",
+    },
+    {
+        icon: FileText,
+        title: "Reads your resume",
+        body: "Upload your PDF resume and the questions match your experience, skills, and projects.",
     },
     {
         icon: MessageSquare,
@@ -24,7 +29,7 @@ const features = [
 ];
 
 const steps = [
-    { n: "01", title: "Drop your GitHub", body: "Paste your profile so the interviewer knows your stack." },
+    { n: "01", title: "Add your GitHub and resume", body: "Paste your profile and upload your PDF resume so the interviewer knows you." },
     { n: "02", title: "Talk through the round", body: "Answer like you would on a call — short, clear, and honest." },
     { n: "03", title: "Review the tape", body: "Read the transcript, score, and feedback while it is still fresh." },
 ];
@@ -87,7 +92,7 @@ export function Landing() {
                             Practice the round before it counts.
                         </h1>
                         <p className="mt-5 max-w-lg text-base leading-relaxed text-zinc-400 sm:text-lg">
-                            A spoken technical interview that knows your GitHub, asks follow-ups, and tells you how you did.
+                            A spoken technical interview that knows your GitHub and resume, asks follow-ups, and tells you how you did.
                         </p>
                         <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
                             <Button

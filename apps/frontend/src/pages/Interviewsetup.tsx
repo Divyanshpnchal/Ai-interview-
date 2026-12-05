@@ -14,6 +14,7 @@ export function Interviewsetup() {
     const [gitlink, setGitlink] = useState("");
     const [loading, setLoading] = useState(false);
     const [pointer, setPointer] = useState({ x: 70, y: 30 });
+    const [file , setFile] = useState<any>(null)
     const navigate = useNavigate();
 
     const orbState: AgentState = loading ? "talking" : null;
@@ -31,17 +32,24 @@ export function Interviewsetup() {
             return;
         }
         try {
+            
             setLoading(true);
-            const response = await axios.post(`${BACKEND_URL}/api/v1/pre-interview`, {
-                gitlink: gitlink.trim(),
-            });
+            
+            const formData = new FormData();
+            formData.append("gitlink" , gitlink.trim());
+            formData.append("uploadedFile" , file);
+            console.log(file , "this is the file ");
+            console.log([...formData.entries()]);
+            const response = await axios.post(`${BACKEND_URL}/api/v1/pre-interview`, formData);
             toast.success("Interview Created");
             const userid = response.data.id;
             navigate(`/interview/${userid}`);
+
         } catch (error) {
             if (axios.isAxiosError(error)) {
                 console.log(error.response?.status, error.response?.data);
             }
+            console.log("problem in handleclick")
             toast.error("Something went wrong ..");
         } finally {
             setLoading(false);
@@ -100,10 +108,10 @@ export function Interviewsetup() {
                     Tell us where to find you.
                 </h1>
                 <p className="mt-3 max-w-md text-center text-base leading-relaxed text-zinc-400">
-                    Paste your GitHub profile. The interviewer reads your projects before the first question.
+                    Paste your GitHub profile and Resume . The interviewer reads your projects before the first question.
                 </p>
 
-                <form
+                <form 
                     onSubmit={(e) => {
                         e.preventDefault();
                         handleclick();
@@ -126,7 +134,36 @@ export function Interviewsetup() {
                         disabled={loading}
                         className="h-12 rounded-xl border-zinc-800 bg-black/60 px-4 text-white placeholder:text-zinc-600 focus-visible:border-blue-500/60 focus-visible:ring-blue-500/20"
                     />
+                 
 
+
+                    {/* File Upload */}
+                    <div className="mt-6">
+                        <label
+                            htmlFor="file"
+                            className="mb-3 flex items-center gap-2 text-xs uppercase tracking-[0.22em] text-zinc-500"
+                        >
+                            Upload your resume
+                        </label>
+
+                        <Input
+                            id="file"
+                            type="file"
+                            accept=".pdf,.doc,.docx"
+                            disabled={loading}
+                            onChange={(e) => setFile(e.target.files?.[0] || null)}
+                            className="h-12 rounded-xl border-zinc-800 bg-black/60 px-4 py-2 text-white file:mr-4 file:rounded-lg file:border-0 file:bg-zinc-800 file:px-3 file:py-1 file:text-white"
+                        />
+
+                        {file && (
+                            <p className="mt-2 text-sm text-zinc-400">
+                                Selected: {file.name}
+                            </p>
+                        )}
+
+             
+                    </div>
+                
                     <Button
                         type="submit"
                         size="lg"
@@ -144,7 +181,8 @@ export function Interviewsetup() {
                                 <ArrowRight className="transition-transform group-hover:translate-x-1" />
                             </>
                         )}
-                    </Button>
+                    </Button>                
+                
                 </form>
 
                 <p className="mt-6 text-xs uppercase tracking-[0.28em] text-zinc-600">
