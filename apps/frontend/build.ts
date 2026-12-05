@@ -12,11 +12,13 @@ const result = await Bun.build({
   outdir,
   plugins: [tailwind],
   minify: true,
+  env: "BUN_PUBLIC_*",
   target: "browser",
   sourcemap: "linked",
   define: {
     "process.env.NODE_ENV": JSON.stringify("production"),
   },
+  
 });
 
 for (const output of result.outputs) {
