@@ -16,20 +16,13 @@ const app = express();
 app.use(express.json());
 const ai = new GoogleGenAI({});
 
-const storage = multer.diskStorage({
-    destination : function (req , file , cb) {
-        cb(null , 'uploads/');
-    },
-    filename : function (req , file , cb) {
-        cb(null, Date.now() + '-' + file.originalname);
-    }
-})
-
-const upload = multer({storage : storage});
-
-app.use(cors());
 
 
+const upload = multer({storage : multer.memoryStorage()});
+
+app.use(cors({
+    origin: process.env.FRONTEND_URL,
+}));
 
 
 app.post("/api/v1/pre-interview", upload.single('uploadedFile') , async (req, res) => {
@@ -41,12 +34,12 @@ app.post("/api/v1/pre-interview", upload.single('uploadedFile') , async (req, re
     }
     const gitlink =  new URL(data.gitlink) ;
     const username: string = gitlink.pathname.split("/").filter(Boolean)[0] ?? "";    
-    if(!req.file?.path){
+    if(!req.file?.buffer){
         res.status(401).json({message : "resume missing "  });
         return;
     }
     console.log(req.file);
-    const resumedata = await getText(req.file?.path)
+    const resumedata = await getText(req.file?.buffer)
     try{
         const userdetails = await gitdetails(username);
         console.log("github ok");
